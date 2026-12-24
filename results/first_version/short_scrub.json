@@ -1,0 +1,51 @@
+{
+  "clip": "short_scrub",
+  "model": "claude-sonnet-5-6",
+  "request_id": "req_011CiKwiTpaXREzTFoosri6m",
+  "message_id": "msg_011CiKwiVbjRAdmGQsLgu7qq",
+  "run_at": "2026-12-24T04:47:08+00:00",
+  "frames_sent": 80,
+  "stop_reason": "end_turn",
+  "input_tokens": 99024,
+  "output_tokens": 576,
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 99024,
+    "output_tokens": 576,
+    "output_tokens_details": {
+      "thinking_tokens": 282
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "response_seconds": 7.7,
+  "estimated_cost_usd": 0.2038,
+  "raw_output": "{\"scrub\":{\"what_i_saw\":\"A white wipe is held by the fingers against the side of the red cap from 6.0s through 13.5s. At 14.0s the wipe is lying on the blanket, away from the cap.\",\"status\":\"seen\",\"start_s\":6.0,\"end_s\":14.0},\"dry\":{\"what_i_saw\":\"From 14.0s through 31.5s the cap is held upright in the air by its white line, with the wipe and pen lying apart from it on the blanket. At 32.0s the pen tip is at the end of the cap.\",\"status\":\"seen\",\"start_s\":14.0,\"end_s\":32.0},\"cap_contact\":{\"what_i_saw\":\"From 6.0s to 39.5s the cap is held by the line, and apart from the wipe and pen, no blanket, toy, clothing or fingers are seen touching it.\",\"status\":\"not_seen\",\"contacts\":[]}}",
+  "observations": {
+    "scrub": {
+      "status": "seen",
+      "start_s": 6.0,
+      "end_s": 14.0,
+      "what_i_saw": "A white wipe is held by the fingers against the side of the red cap from 6.0s through 13.5s. At 14.0s the wipe is lying on the blanket, away from the cap."
+    },
+    "dry": {
+      "status": "seen",
+      "start_s": 14.0,
+      "end_s": 32.0,
+      "what_i_saw": "From 14.0s through 31.5s the cap is held upright in the air by its white line, with the wipe and pen lying apart from it on the blanket. At 32.0s the pen tip is at the end of the cap."
+    },
+    "cap_contact": {
+      "status": "not_seen",
+      "contacts": [],
+      "what_i_saw": "From 6.0s to 39.5s the cap is held by the line, and apart from the wipe and pen, no blanket, toy, clothing or fingers are seen touching it."
+    }
+  },
+  "problems": []
+}

@@ -101,8 +101,10 @@ def main() -> None:
              "correct": sum(g["correct"] for g in grades),
              "misses": sum(len(g["misses"]) for g in grades),
              "false_alarms": sum(len(g["false_alarms"]) for g in grades)}
+    ledger = ROOT / "results" / "spend.jsonl"
+    spent = sum(json.loads(x)["cost_usd"] for x in ledger.read_text().splitlines() if x) if ledger.exists() else 0
     (ROOT / "site" / "data.json").write_text(
-        json.dumps({"score": score, "clips": clips}, indent=1) + "\n")
+        json.dumps({"score": score, "spent_usd": round(spent, 4), "clips": clips}, indent=1) + "\n")
     print(score)
 
 

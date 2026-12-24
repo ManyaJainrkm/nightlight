@@ -1,13 +1,13 @@
 {
   "clip": "short_dry",
   "model": "claude-sonnet-5-6",
-  "request_id": "req_011CiKww37tV8vYPyVFxPw52",
-  "message_id": "msg_011CiKww7iiBXPKQPndM1zj5",
-  "run_at": "2026-12-24T04:49:59+00:00",
+  "request_id": "req_011CiL1QRmGC8cmHLj6sFQKK",
+  "message_id": "msg_011CiL1QVBQ8EPWtcnyhdiYr",
+  "run_at": "2026-12-24T05:35:30+00:00",
   "frames_sent": 80,
   "stop_reason": "end_turn",
   "input_tokens": 99024,
-  "output_tokens": 554,
+  "output_tokens": 443,
   "usage": {
     "cache_creation": {
       "ephemeral_1h_input_tokens": 0,
@@ -17,34 +17,34 @@
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
     "input_tokens": 99024,
-    "output_tokens": 554,
+    "output_tokens": 443,
     "output_tokens_details": {
-      "thinking_tokens": 266
+      "thinking_tokens": 164
     },
     "server_tool_use": null,
     "service_tier": "standard",
     "speed": "standard"
   },
-  "response_seconds": 8.1,
-  "estimated_cost_usd": 0.2036,
-  "raw_output": "{\"scrub\":{\"what_i_saw\":\"From 4.0s to 20.5s the white wipe is held in the right hand against the side of the red cap. At 21.0s the wipe is lying on the blanket, off the cap.\",\"status\":\"seen\",\"start_s\":4.0,\"end_s\":21.0},\"dry\":{\"what_i_saw\":\"From 21.0s to 27.5s the cap is held up by the line with nothing visibly touching it. At 28.0s the pen tip is touching the end of the cap.\",\"status\":\"seen\",\"start_s\":21.0,\"end_s\":28.0},\"cap_contact\":{\"what_i_saw\":\"From 4.0s to 39.5s no contact between the cap and the blanket, toy, clothing or fingers is visible, apart from the wipe and pen. The fingers hold the white line below the cap.\",\"status\":\"not_seen\",\"contacts\":[]}}",
+  "response_seconds": 7.2,
+  "estimated_cost_usd": 0.2025,
+  "raw_output": "{\"scrub\":{\"what_i_saw\":\"The white wipe is first held against the red cap at 4.0s and stays wrapped against it through 20.5s. At 21.0s there is a visible gap between the wipe and the cap.\",\"status\":\"seen\",\"start_s\":4.0,\"end_s\":21.0},\"dry\":{\"what_i_saw\":\"From 21.0s the cap is held up by its line with nothing touching it. At 28.0s the tip of the blue pen is first seen touching the cap.\",\"status\":\"seen\",\"start_s\":21.0,\"end_s\":28.0},\"cap_contact\":{\"what_i_saw\":\"From 4.0s to the last frame the cap is held up by the line, with the fingers on the line and not on the cap. Apart from the wipe and the pen, nothing is seen touching it.\",\"status\":\"not_seen\",\"contacts\":[]}}",
   "observations": {
     "scrub": {
       "status": "seen",
       "start_s": 4.0,
       "end_s": 21.0,
-      "what_i_saw": "From 4.0s to 20.5s the white wipe is held in the right hand against the side of the red cap. At 21.0s the wipe is lying on the blanket, off the cap."
+      "what_i_saw": "The white wipe is first held against the red cap at 4.0s and stays wrapped against it through 20.5s. At 21.0s there is a visible gap between the wipe and the cap."
     },
     "dry": {
       "status": "seen",
       "start_s": 21.0,
       "end_s": 28.0,
-      "what_i_saw": "From 21.0s to 27.5s the cap is held up by the line with nothing visibly touching it. At 28.0s the pen tip is touching the end of the cap."
+      "what_i_saw": "From 21.0s the cap is held up by its line with nothing touching it. At 28.0s the tip of the blue pen is first seen touching the cap."
     },
     "cap_contact": {
       "status": "not_seen",
       "contacts": [],
-      "what_i_saw": "From 4.0s to 39.5s no contact between the cap and the blanket, toy, clothing or fingers is visible, apart from the wipe and pen. The fingers hold the white line below the cap."
+      "what_i_saw": "From 4.0s to the last frame the cap is held up by the line, with the fingers on the line and not on the cap. Apart from the wipe and the pen, nothing is seen touching it."
     }
   },
   "problems": []

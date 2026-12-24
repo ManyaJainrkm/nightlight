@@ -1,6 +1,6 @@
 {
   "_how_to_fill": "expected_result: pass or fail. expected_failed_check: scrub, dry, cap_contact, or null. mistake_time_s: seconds, or null. Never sent to the model.",
-  "_source": "Entered by the AI coding assistant at the project owner's request, from the known build timings in make_clips.py, after the results had been seen. Not an independent review.",
+  "_source": "Entered by the AI coding assistant at the project owner's request, from the known build timings in make_clips.py, after the first version's results had been seen and before the stop motion clips were analyzed. Not an independent review.",
   "clean": {
     "expected_result": "pass",
     "expected_failed_check": null,

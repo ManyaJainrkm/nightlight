@@ -3,3 +3,6 @@ python-dotenv
 pydantic
 imageio-ffmpeg
 pytest
+opencv-python-headless==5.1.0.95
+scipy==1.18.1
+numpy==2.5.5

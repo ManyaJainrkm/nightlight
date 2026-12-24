@@ -2,3 +2,7 @@
 {"clip": "clean", "request_id": "req_011CiKw7TAfMm87SZCDz7xB9", "run_at": "2026-12-24T04:39:13+00:00", "cost_usd": 0.20341800000000002}
 {"clip": "short_scrub", "request_id": "req_011CiKwiTpaXREzTFoosri6m", "run_at": "2026-12-24T04:47:08+00:00", "cost_usd": 0.203808}
 {"clip": "short_dry", "request_id": "req_011CiKww37tV8vYPyVFxPw52", "run_at": "2026-12-24T04:49:59+00:00", "cost_usd": 0.203588}
+{"clip": "short_dry", "request_id": "req_011CiL1QRmGC8cmHLj6sFQKK", "run_at": "2026-12-24T05:35:30+00:00", "cost_usd": 0.202478}
+{"clip": "clean", "request_id": "req_011CiL1QRkmQYjr2uTqdin7z", "run_at": "2026-12-24T05:35:31+00:00", "cost_usd": 0.203178}
+{"clip": "cap_touch", "request_id": "req_011CiL1QRmGJiREpkC33aKGG", "run_at": "2026-12-24T05:35:31+00:00", "cost_usd": 0.203578}
+{"clip": "short_scrub", "request_id": "req_011CiL1QRmWuEc1ygXdA496z", "run_at": "2026-12-24T05:35:35+00:00", "cost_usd": 0.204728}

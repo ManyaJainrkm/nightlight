@@ -20,7 +20,8 @@ It checks three things only:
 
 Video > frames > Claude's observations > code decides > voice
 
-- `make_clips.py` joins five **AI-generated still images** into four 40 second clips with hard cuts.
+- The scenes start as five **AI-generated still images**. `layers.py` cuts out the hands, cloth, pen and cap, and `animate.py` moves them step by step over a rebuilt background to make the in-between pictures.
+- `make_clips.py` turns those pictures into four 40 second stop motion clips, plus soft sound tracks generated in code. The sounds are not recordings, and Claude never receives them.
 - `analyze.py` takes 2 frames per second and sends each clip in one request to `claude-sonnet-5-6` through the official Python SDK. Claude reports what it saw and when, or `cant_tell`. It is never shown the clip name, the pass/fail rules or the labels.
 - `skills/central-line-practice/SKILL.md` holds the instructions. This version loads that file directly as the system prompt. It does not use the Agent Skills feature.
 - `decide.py` applies the three rules. `cant_tell` never becomes a pass.
@@ -29,7 +30,7 @@ Video > frames > Claude's observations > code decides > voice
 
 ## Results
 
-One run per clip on December 23, 2026 (Arizona time). Request IDs, raw output and token usage are in `results/`.
+These are the stop motion clips. One run per clip on December 23, 2026 (Arizona time). Request IDs, raw output and token usage are in `results/`.
 
 | Clip | Scrub observed | Dry observed | Cap contact observed | Code decided |
 |---|---|---|---|---|
@@ -38,15 +39,15 @@ One run per clip on December 23, 2026 (Arizona time). Request IDs, raw output an
 | short_dry | 17s | 7s | not seen | fail: dry |
 | cap_touch | 16s | 16s | blanket at 35.0s | fail: cap contact |
 
-Total estimated API cost: $0.82.
+Total estimated API cost: $1.63. That covers these four runs ($0.81) and four earlier runs on a first version of the clips with no movement ($0.82), kept in `results/first_version/`. Those four also matched their labels.
 
 **Score:** 4 of 4 clips matched their labels, with 0 misses and 0 false alarms.
 
-The AI coding assistant entered the labels at my request, from the known build timings in `make_clips.py`, after the results had been seen. Nobody reviewed them independently.
+The AI coding assistant entered the labels at my request, from the known build timings in `make_clips.py`, after the first version's results had been seen and before these clips were analyzed. Nobody reviewed them independently.
 
 ## Limitations
 
-- The clips are AI-generated stills with hard cuts, so nothing moves. Real video, with blur, blocked views and messy timing, is much harder. These results say nothing about performance on real video.
+- The clips are stop motion made from five AI-generated pictures, with a few repeating positions. Real video, with blur, blocked views and messy timing, is much harder. These results say nothing about performance on real video.
 - Four clips, each run once, are far too few to measure accuracy.
 - The clips were built with known timings by the same project that tests them.
 - Times are only as fine as the sampling, which is half a second.

@@ -1,0 +1,57 @@
+{
+  "clip": "cap_touch",
+  "model": "claude-sonnet-5-6",
+  "request_id": "req_011CiKw6ehAunHrUZhEBdsm1",
+  "message_id": "msg_011CiKw6ikW1niiXY9yQ2j4x",
+  "run_at": "2026-12-24T04:39:05+00:00",
+  "frames_sent": 80,
+  "stop_reason": "end_turn",
+  "input_tokens": 99024,
+  "output_tokens": 906,
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 99024,
+    "output_tokens": 906,
+    "output_tokens_details": {
+      "thinking_tokens": 548
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "response_seconds": 10.3,
+  "estimated_cost_usd": 0.2071,
+  "raw_output": "{\"scrub\":{\"what_i_saw\":\"A white wipe held in the right hand is against the side of the red cap from t=3.0s through t=18.5s. At t=19.0s the wipe is off the cap and lying on the blanket.\",\"status\":\"seen\",\"start_s\":3.0,\"end_s\":19.0},\"dry\":{\"what_i_saw\":\"From t=19.0s the left hand holds the line with the red cap upright in the air, with nothing touching the cap. At t=35.0s the cap is down at an angle and appears to be resting on the blanket.\",\"status\":\"seen\",\"start_s\":19.0,\"end_s\":35.0},\"cap_contact\":{\"what_i_saw\":\"From t=35.0s to t=37.5s the red cap appears to lie against the blanket. At t=38.0s it is raised again, with the pen at its tip.\",\"status\":\"seen\",\"contacts\":[{\"time_s\":35.0,\"touched\":\"blanket\",\"what_i_saw\":\"The cap lies low and angled against the fabric, with creases in the blanket around its far end and a red tint on the fabric right beside it.\"}]}}",
+  "observations": {
+    "scrub": {
+      "status": "seen",
+      "start_s": 3.0,
+      "end_s": 19.0,
+      "what_i_saw": "A white wipe held in the right hand is against the side of the red cap from t=3.0s through t=18.5s. At t=19.0s the wipe is off the cap and lying on the blanket."
+    },
+    "dry": {
+      "status": "seen",
+      "start_s": 19.0,
+      "end_s": 35.0,
+      "what_i_saw": "From t=19.0s the left hand holds the line with the red cap upright in the air, with nothing touching the cap. At t=35.0s the cap is down at an angle and appears to be resting on the blanket."
+    },
+    "cap_contact": {
+      "status": "seen",
+      "contacts": [
+        {
+          "time_s": 35.0,
+          "touched": "blanket",
+          "what_i_saw": "The cap lies low and angled against the fabric, with creases in the blanket around its far end and a red tint on the fabric right beside it."
+        }
+      ],
+      "what_i_saw": "From t=35.0s to t=37.5s the red cap appears to lie against the blanket. At t=38.0s it is raised again, with the pen at its tip."
+    }
+  },
+  "problems": []
+}
