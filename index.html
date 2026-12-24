@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nightlight: practice replay</title>
+<meta name="description" content="A research prototype that replays saved observations of cap care practice on a stuffed toy.">
+<meta name="theme-color" content="#0f1520">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M11 5h10l5 13H6z' fill='%23f6bd68'/><path d='M14 18h4v8h-4z' fill='%23f3e8d4'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,400;7..72,500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="first">
+  <p class="notice">Research prototype. Practice on a toy only. Not medical advice. Follow your care team's instructions.</p>
+
+  <section class="stage" id="stage" data-state="intro" aria-label="Practice replay">
+    <div class="view">
+      <video id="video" playsinline muted preload="metadata" poster="images/start.jpg" aria-label="Practice clip on a stuffed bear"></video>
+      <div class="warm" aria-hidden="true"></div>
+      <div class="hud" id="hud">
+        <p id="step"></p>
+        <div class="ring" id="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/><circle class="fill" cx="50" cy="50" r="45" pathLength="15" stroke-dasharray="0 15"/></svg><p><b id="timer">0</b>of 15s</p></div>
+        <p id="frame"></p>
+      </div>
+    </div>
+
+    <header class="top">
+      <p class="brand"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path class="shade" d="M11 5h10l5 13H6z"/><path d="M14.5 18h3v8h-3zM11 26h10v2H11z" fill="currentColor"/></svg>Nightlight</p>
+      <p class="tag"><b>Simulation</b> of AI smart glasses. Replay of saved results.</p>
+    </header>
+
+    <div class="intro">
+      <h1>Hospitals teach parents to do a nurse's job, then send them home. <em>Nightlight stays.</em></h1>
+      <svg class="specs" viewBox="0 0 1000 400" role="img" aria-label="Smart glasses with a stuffed bear and a red-capped line visible through the lenses">
+        <defs>
+          <clipPath id="lenses"><path d="M62 92Q62 58 102 56L418 56Q464 58 460 112L442 268Q432 350 342 352L172 352Q92 350 80 268Z"/><path d="M938 92Q938 58 898 56L582 56Q536 58 540 112L558 268Q568 350 658 352L828 352Q908 350 920 268Z"/></clipPath>
+          <linearGradient id="glare" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        </defs>
+        <path d="M40 74L-60 40V84L40 128zM960 74L1060 40V84L960 128z" fill="#0b1019" stroke="#46546b" stroke-width="2"/>
+        <g clip-path="url(#lenses)">
+          <image href="images/start.jpg" x="20" y="-10" width="1080" height="608"/>
+          <g fill="url(#glare)"><path d="M62 92Q62 58 102 56L418 56Q464 58 460 112L442 268Q432 350 342 352L172 352Q92 350 80 268Z"/><path d="M938 92Q938 58 898 56L582 56Q536 58 540 112L558 268Q568 350 658 352L828 352Q908 350 920 268Z"/></g>
+        </g>
+        <g fill="none" stroke-linejoin="round">
+          <g stroke="#56657e" stroke-width="30"><path d="M62 92Q62 58 102 56L418 56Q464 58 460 112L442 268Q432 350 342 352L172 352Q92 350 80 268Z"/><path d="M938 92Q938 58 898 56L582 56Q536 58 540 112L558 268Q568 350 658 352L828 352Q908 350 920 268Z"/><path d="M462 118Q500 88 538 118"/></g>
+          <g stroke="#0b1019" stroke-width="26"><path d="M62 92Q62 58 102 56L418 56Q464 58 460 112L442 268Q432 350 342 352L172 352Q92 350 80 268Z"/><path d="M938 92Q938 58 898 56L582 56Q536 58 540 112L558 268Q568 350 658 352L828 352Q908 350 920 268Z"/><path d="M458 121Q500 88 542 121"/></g>
+        </g>
+        <g><rect x="24" y="62" width="50" height="62" rx="12" fill="#0b1019" stroke="#56657e" stroke-width="2"/><rect x="926" y="62" width="50" height="62" rx="12" fill="#0b1019" stroke="#56657e" stroke-width="2"/>
+          <circle cx="49" cy="86" r="13" fill="#1c2b45" stroke="#8ea3c4" stroke-width="3"/><circle cx="45" cy="82" r="4" fill="#cfe0ff"/>
+          <circle class="led" cx="951" cy="88" r="7" fill="#f6bd68"/></g>
+      </svg>
+      <div><button id="go" class="primary" disabled>Look through the glasses</button>
+      <p class="hint">See it catch a mistake in 10 seconds. It talks, so turn your sound on.</p></div>
+    </div>
+
+    <div class="live">
+      <p class="caption" id="caption" role="status" aria-live="polite"></p>
+      <div class="actions">
+        <button id="resume" class="primary" hidden>Keep going</button>
+        <button id="next" class="primary" hidden></button>
+        <button id="skip" class="plain">Skip ahead</button>
+        <button id="replay" class="plain">Play from start</button>
+        <button id="mute" aria-pressed="false" class="plain">Mute voice</button>
+      </div>
+      <div class="lanes" id="lanes">
+        <div class="lane" data-check="scrub"><span>Scrub</span><div class="track"><i class="bar"></i><i class="goal">15s</i></div><b></b></div>
+        <div class="lane" data-check="dry"><span>Dry</span><div class="track"><i class="bar"></i><i class="goal">15s</i></div><b></b></div>
+        <div class="lane" data-check="cap_contact"><span>Cap contact</span><div class="track"></div><b></b></div>
+      </div>
+    </div>
+
+    <div class="clips" id="clips" role="group" aria-label="Choose a clip"></div>
+  </section>
+</div>
+
+<main>
+  <section id="after" class="after" hidden aria-label="Result for this clip">
+    <h2 id="after-title"></h2>
+    <table>
+      <thead><tr><th scope="col">Check</th><th scope="col">What Claude observed</th><th scope="col">What the code decided</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="label" class="label"></p>
+    <p class="fine" id="run"></p>
+  </section>
+
+  <section class="glance">
+    <h2>Four clips. Here is what it noticed.</h2>
+    <dl class="totals" id="totals"></dl>
+    <div id="findings"></div>
+    <div class="scoreline"><p id="score"></p><p id="score-detail"></p></div>
+  </section>
+
+  <section class="try">
+    <div>
+      <h2>Fifteen seconds is longer than you think.</h2>
+      <p>Grab a stuffed toy and a pen, and try it. This counter only counts. It can't see you.</p>
+      <fieldset class="modes" id="modes"><legend>What to count</legend>
+        <label><input type="radio" name="mode" value="scrub"> Scrub</label>
+        <label><input type="radio" name="mode" value="dry"> Dry</label>
+        <label><input type="radio" name="mode" value="both" checked> Scrub, then dry</label>
+      </fieldset>
+      <button id="count" class="primary">Start counting</button>
+      <p class="fine">Fifteen seconds is this demo's goal. For real care, use the times your care team taught you.</p>
+    </div>
+    <div class="ring" id="tryring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/><circle class="fill" cx="50" cy="50" r="45" pathLength="15" stroke-dasharray="0 15"/></svg><p><b id="trynum">0</b><span id="tryword">of 15s</span></p></div>
+  </section>
+
+  <section class="how">
+    <h2>How one moment becomes one sentence</h2>
+    <ol>
+      <li><h3>Video</h3><img src="images/cap_touch.jpg" width="480" height="270" alt="The red cap lying on the blue blanket" loading="lazy"><p>A 40 second clip, built from AI-generated stills.</p></li>
+      <li><h3>Frames</h3><code id="how-frame">Frame, time</code><p>Two each second, each labeled with its time.</p></li>
+      <li><h3>Claude's observations</h3><q id="how-saw">Not analyzed yet</q><p>What it sees and when. If the view is unclear, it says it can't tell.</p></li>
+      <li><h3>Code decides</h3><code id="how-code">Not decided yet</code><p>15 seconds of scrubbing, 15 of drying, nothing touching the cap.</p></li>
+      <li><h3>Voice</h3><q id="how-voice">No message yet</q><p>Your browser reads it aloud.</p></li>
+    </ol>
+    <p class="fine">All of this happened before you opened the page. Nothing is being analyzed while you watch.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

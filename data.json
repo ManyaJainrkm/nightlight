@@ -1,0 +1,203 @@
+{
+ "score": {
+  "total": 4,
+  "graded": 0,
+  "correct": 0,
+  "misses": 0,
+  "false_alarms": 0
+ },
+ "clips": {
+  "clean": {
+   "observations": {
+    "scrub": {
+     "status": "seen",
+     "start_s": 3.0,
+     "end_s": 20.0,
+     "what_i_saw": "From 3.0s a hand holds the white wipe against the side of the red cap, and it stays there through 19.5s. At 20.0s the wipe is lying on the blanket, apart from the cap."
+    },
+    "dry": {
+     "status": "seen",
+     "start_s": 20.0,
+     "end_s": 37.0,
+     "what_i_saw": "From 20.0s to 36.5s the cap is held up by the white line with nothing touching the cap itself. At 37.0s the tip of the blue pen is at the end of the cap."
+    },
+    "cap_contact": {
+     "status": "not_seen",
+     "contacts": [],
+     "what_i_saw": "From 3.0s to the last frame, the cap is held by the line, with fingers on the line below it. No frame shows the cap against the blanket, toy, clothing or fingers, apart from the expected wipe and pen."
+    }
+   },
+   "decision": {
+    "scrub": "pass",
+    "dry": "pass",
+    "cap_contact": "pass",
+    "overall": "pass"
+   },
+   "pauses": [],
+   "closing": "I saw 17 seconds of scrubbing. I saw 17 seconds of drying. I did not see the cap touch anything else.",
+   "label": null,
+   "grade": null,
+   "run": {
+    "model": "claude-sonnet-5-6",
+    "request_id": "req_011CiKw7TAfMm87SZCDz7xB9",
+    "run_at": "2026-12-24T04:39:13+00:00",
+    "frames_sent": 80,
+    "input_tokens": 99024,
+    "output_tokens": 537,
+    "response_seconds": 8.0,
+    "estimated_cost_usd": 0.2034,
+    "problems": []
+   }
+  },
+  "short_scrub": {
+   "observations": {
+    "scrub": {
+     "status": "seen",
+     "start_s": 6.0,
+     "end_s": 14.0,
+     "what_i_saw": "A white wipe is held by the fingers against the side of the red cap from 6.0s through 13.5s. At 14.0s the wipe is lying on the blanket, away from the cap."
+    },
+    "dry": {
+     "status": "seen",
+     "start_s": 14.0,
+     "end_s": 32.0,
+     "what_i_saw": "From 14.0s through 31.5s the cap is held upright in the air by its white line, with the wipe and pen lying apart from it on the blanket. At 32.0s the pen tip is at the end of the cap."
+    },
+    "cap_contact": {
+     "status": "not_seen",
+     "contacts": [],
+     "what_i_saw": "From 6.0s to 39.5s the cap is held by the line, and apart from the wipe and pen, no blanket, toy, clothing or fingers are seen touching it."
+    }
+   },
+   "decision": {
+    "scrub": "fail",
+    "dry": "pass",
+    "cap_contact": "pass",
+    "overall": "fail"
+   },
+   "pauses": [
+    {
+     "t": 14.0,
+     "check": "scrub",
+     "say": "Pause. I saw 8 seconds of scrubbing. The goal is 15. There's no rush. Let's scrub it again."
+    }
+   ],
+   "closing": "I saw 8 seconds of scrubbing. I saw 18 seconds of drying. I did not see the cap touch anything else.",
+   "label": null,
+   "grade": null,
+   "run": {
+    "model": "claude-sonnet-5-6",
+    "request_id": "req_011CiKwiTpaXREzTFoosri6m",
+    "run_at": "2026-12-24T04:47:08+00:00",
+    "frames_sent": 80,
+    "input_tokens": 99024,
+    "output_tokens": 576,
+    "response_seconds": 7.7,
+    "estimated_cost_usd": 0.2038,
+    "problems": []
+   }
+  },
+  "short_dry": {
+   "observations": {
+    "scrub": {
+     "status": "seen",
+     "start_s": 4.0,
+     "end_s": 21.0,
+     "what_i_saw": "From 4.0s to 20.5s the white wipe is held in the right hand against the side of the red cap. At 21.0s the wipe is lying on the blanket, off the cap."
+    },
+    "dry": {
+     "status": "seen",
+     "start_s": 21.0,
+     "end_s": 28.0,
+     "what_i_saw": "From 21.0s to 27.5s the cap is held up by the line with nothing visibly touching it. At 28.0s the pen tip is touching the end of the cap."
+    },
+    "cap_contact": {
+     "status": "not_seen",
+     "contacts": [],
+     "what_i_saw": "From 4.0s to 39.5s no contact between the cap and the blanket, toy, clothing or fingers is visible, apart from the wipe and pen. The fingers hold the white line below the cap."
+    }
+   },
+   "decision": {
+    "scrub": "pass",
+    "dry": "fail",
+    "cap_contact": "pass",
+    "overall": "fail"
+   },
+   "pauses": [
+    {
+     "t": 28.0,
+     "check": "dry",
+     "say": "Pause. I saw 7 seconds of drying. The goal is 15. Let's clean it again, and give it time to dry."
+    }
+   ],
+   "closing": "I saw 17 seconds of scrubbing. I saw 7 seconds of drying. I did not see the cap touch anything else.",
+   "label": null,
+   "grade": null,
+   "run": {
+    "model": "claude-sonnet-5-6",
+    "request_id": "req_011CiKww37tV8vYPyVFxPw52",
+    "run_at": "2026-12-24T04:49:59+00:00",
+    "frames_sent": 80,
+    "input_tokens": 99024,
+    "output_tokens": 554,
+    "response_seconds": 8.1,
+    "estimated_cost_usd": 0.2036,
+    "problems": []
+   }
+  },
+  "cap_touch": {
+   "observations": {
+    "scrub": {
+     "status": "seen",
+     "start_s": 3.0,
+     "end_s": 19.0,
+     "what_i_saw": "A white wipe held in the right hand is against the side of the red cap from t=3.0s through t=18.5s. At t=19.0s the wipe is off the cap and lying on the blanket."
+    },
+    "dry": {
+     "status": "seen",
+     "start_s": 19.0,
+     "end_s": 35.0,
+     "what_i_saw": "From t=19.0s the left hand holds the line with the red cap upright in the air, with nothing touching the cap. At t=35.0s the cap is down at an angle and appears to be resting on the blanket."
+    },
+    "cap_contact": {
+     "status": "seen",
+     "contacts": [
+      {
+       "time_s": 35.0,
+       "touched": "blanket",
+       "what_i_saw": "The cap lies low and angled against the fabric, with creases in the blanket around its far end and a red tint on the fabric right beside it."
+      }
+     ],
+     "what_i_saw": "From t=35.0s to t=37.5s the red cap appears to lie against the blanket. At t=38.0s it is raised again, with the pen at its tip."
+    }
+   },
+   "decision": {
+    "scrub": "pass",
+    "dry": "pass",
+    "cap_contact": "fail",
+    "overall": "fail"
+   },
+   "pauses": [
+    {
+     "t": 35.0,
+     "check": "cap_contact",
+     "say": "Pause. The cap touched the blanket. It happens. Let's clean it again."
+    }
+   ],
+   "closing": "I saw 16 seconds of scrubbing. I saw 16 seconds of drying. I saw the cap touch something.",
+   "label": null,
+   "grade": null,
+   "run": {
+    "model": "claude-sonnet-5-6",
+    "request_id": "req_011CiKw6ehAunHrUZhEBdsm1",
+    "run_at": "2026-12-24T04:39:05+00:00",
+    "frames_sent": 80,
+    "input_tokens": 99024,
+    "output_tokens": 906,
+    "response_seconds": 10.3,
+    "estimated_cost_usd": 0.2071,
+    "problems": []
+   }
+  }
+ }
+}
