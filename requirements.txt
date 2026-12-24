@@ -1,0 +1,5 @@
+anthropic==2.25.0
+python-dotenv
+pydantic
+imageio-ffmpeg
+pytest

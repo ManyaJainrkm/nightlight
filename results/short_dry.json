@@ -1,0 +1,51 @@
+{
+  "clip": "short_dry",
+  "model": "claude-sonnet-5-6",
+  "request_id": "req_011CiKww37tV8vYPyVFxPw52",
+  "message_id": "msg_011CiKww7iiBXPKQPndM1zj5",
+  "run_at": "2026-12-24T04:49:59+00:00",
+  "frames_sent": 80,
+  "stop_reason": "end_turn",
+  "input_tokens": 99024,
+  "output_tokens": 554,
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 99024,
+    "output_tokens": 554,
+    "output_tokens_details": {
+      "thinking_tokens": 266
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "response_seconds": 8.1,
+  "estimated_cost_usd": 0.2036,
+  "raw_output": "{\"scrub\":{\"what_i_saw\":\"From 4.0s to 20.5s the white wipe is held in the right hand against the side of the red cap. At 21.0s the wipe is lying on the blanket, off the cap.\",\"status\":\"seen\",\"start_s\":4.0,\"end_s\":21.0},\"dry\":{\"what_i_saw\":\"From 21.0s to 27.5s the cap is held up by the line with nothing visibly touching it. At 28.0s the pen tip is touching the end of the cap.\",\"status\":\"seen\",\"start_s\":21.0,\"end_s\":28.0},\"cap_contact\":{\"what_i_saw\":\"From 4.0s to 39.5s no contact between the cap and the blanket, toy, clothing or fingers is visible, apart from the wipe and pen. The fingers hold the white line below the cap.\",\"status\":\"not_seen\",\"contacts\":[]}}",
+  "observations": {
+    "scrub": {
+      "status": "seen",
+      "start_s": 4.0,
+      "end_s": 21.0,
+      "what_i_saw": "From 4.0s to 20.5s the white wipe is held in the right hand against the side of the red cap. At 21.0s the wipe is lying on the blanket, off the cap."
+    },
+    "dry": {
+      "status": "seen",
+      "start_s": 21.0,
+      "end_s": 28.0,
+      "what_i_saw": "From 21.0s to 27.5s the cap is held up by the line with nothing visibly touching it. At 28.0s the pen tip is touching the end of the cap."
+    },
+    "cap_contact": {
+      "status": "not_seen",
+      "contacts": [],
+      "what_i_saw": "From 4.0s to 39.5s no contact between the cap and the blanket, toy, clothing or fingers is visible, apart from the wipe and pen. The fingers hold the white line below the cap."
+    }
+  },
+  "problems": []
+}
