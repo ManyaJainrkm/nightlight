@@ -4,7 +4,7 @@ const CHECKS = { scrub: "Scrub", dry: "Dry", cap_contact: "Cap contact" };
 const WORDS = { seen: "Seen", not_seen: "Not seen", cant_tell: "Can't tell" };
 const VERDICTS = { pass: "Met the check", fail: "Missed", cant_tell: "Can't tell" };
 const $ = (id) => document.getElementById(id);
-const video = $("video");
+const video = $("video"), sound = $("sound");
 
 let data = null, name = null, clip = null, muted = false, queue = [], finished = false, held = null;
 
@@ -36,6 +36,7 @@ function choose(next, lead = null) {
   clip = data.clips[name];
   for (const b of $("clips").children) b.setAttribute("aria-pressed", String(b.dataset.clip === name));
   video.src = `videos/${name}.mp4`;
+  sound.src = `sounds/${name}.m4a`;
   start(lead);
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
@@ -230,7 +231,7 @@ function showTotals() {
     [sum((r) => r.frames_sent), "frames looked at", String],
     [missed, "missed steps flagged", String, "hot"],
     [sum((r) => r.response_seconds) / runs.length, "seconds per answer, on average", (x) => x.toFixed(1)],
-    [sum((r) => r.estimated_cost_usd), "spent on Claude, in total", (x) => `$${x.toFixed(2)}`],
+    [data.spent_usd, "spent on Claude, both rounds", (x) => `$${x.toFixed(2)}`],
   ].map(([value, words, show, cls]) => {
     const div = document.createElement("div"), dt = document.createElement("dt"), dd = document.createElement("dd");
     dt.textContent = words; dd.textContent = show(value); if (cls) dd.className = cls;
@@ -342,9 +343,21 @@ $("go").addEventListener("click", () => choose("cap_touch", 4));
 $("mute").addEventListener("click", () => {
   muted = !muted;
   $("mute").setAttribute("aria-pressed", String(muted));
-  $("mute").textContent = muted ? "Unmute voice" : "Mute voice";
+  $("mute").textContent = muted ? "Unmute sound" : "Mute sound";
+  sound.muted = muted;
   if (muted && "speechSynthesis" in window) speechSynthesis.cancel();
 });
+// The soft scene sounds are a separate file that follows the silent video.
+const follow = () => { if (Math.abs(sound.currentTime - video.currentTime) > 0.12) sound.currentTime = video.currentTime; };
+video.addEventListener("playing", () => { follow(); sound.play().catch(() => {}); });
+video.addEventListener("seeked", follow);
+for (const e of ["pause", "waiting", "ended"]) video.addEventListener(e, () => sound.pause());
+setInterval(() => {
+  if (video.paused) return;
+  follow();
+  // Quieter while the voice is talking. Phones may ignore this.
+  sound.volume = "speechSynthesis" in window && speechSynthesis.speaking ? 0.35 : 0.9;
+}, 500);
 video.addEventListener("ended", finish);
 
 fetch("data.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {

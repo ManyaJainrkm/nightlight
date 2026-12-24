@@ -19,6 +19,7 @@
   <section class="stage" id="stage" data-state="intro" aria-label="Practice replay">
     <div class="view">
       <video id="video" playsinline muted preload="metadata" poster="images/start.jpg" aria-label="Practice clip on a stuffed bear"></video>
+      <audio id="sound" preload="none"></audio>
       <div class="warm" aria-hidden="true"></div>
       <div class="hud" id="hud">
         <p id="step"></p>
@@ -63,7 +64,7 @@
         <button id="next" class="primary" hidden></button>
         <button id="skip" class="plain">Skip ahead</button>
         <button id="replay" class="plain">Play from start</button>
-        <button id="mute" aria-pressed="false" class="plain">Mute voice</button>
+        <button id="mute" aria-pressed="false" class="plain">Mute sound</button>
       </div>
       <div class="lanes" id="lanes">
         <div class="lane" data-check="scrub"><span>Scrub</span><div class="track"><i class="bar"></i><i class="goal">15s</i></div><b></b></div>
@@ -112,7 +113,7 @@
   <section class="how">
     <h2>How one moment becomes one sentence</h2>
     <ol>
-      <li><h3>Video</h3><img src="images/cap_touch.jpg" width="480" height="270" alt="The red cap lying on the blue blanket" loading="lazy"><p>A 40 second clip, built from AI-generated stills.</p></li>
+      <li><h3>Video</h3><img src="images/cap_touch.jpg" width="480" height="270" alt="The red cap lying on the blue blanket" loading="lazy"><p>A 40 second stop motion clip, made from five AI-generated pictures.</p></li>
       <li><h3>Frames</h3><code id="how-frame">Frame, time</code><p>Two each second, each labeled with its time.</p></li>
       <li><h3>Claude's observations</h3><q id="how-saw">Not analyzed yet</q><p>What it sees and when. If the view is unclear, it says it can't tell.</p></li>
       <li><h3>Code decides</h3><code id="how-code">Not decided yet</code><p>15 seconds of scrubbing, 15 of drying, nothing touching the cap.</p></li>
