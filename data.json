@@ -1,8 +1,8 @@
 {
  "score": {
   "total": 4,
-  "graded": 0,
-  "correct": 0,
+  "graded": 4,
+  "correct": 4,
   "misses": 0,
   "false_alarms": 0
  },
@@ -35,8 +35,16 @@
    },
    "pauses": [],
    "closing": "I saw 17 seconds of scrubbing. I saw 17 seconds of drying. I did not see the cap touch anything else.",
-   "label": null,
-   "grade": null,
+   "label": {
+    "expected_result": "pass",
+    "expected_failed_check": null,
+    "mistake_time_s": null
+   },
+   "grade": {
+    "correct": true,
+    "misses": [],
+    "false_alarms": []
+   },
    "run": {
     "model": "claude-sonnet-5-6",
     "request_id": "req_011CiKw7TAfMm87SZCDz7xB9",
@@ -83,8 +91,16 @@
     }
    ],
    "closing": "I saw 8 seconds of scrubbing. I saw 18 seconds of drying. I did not see the cap touch anything else.",
-   "label": null,
-   "grade": null,
+   "label": {
+    "expected_result": "fail",
+    "expected_failed_check": "scrub",
+    "mistake_time_s": 14
+   },
+   "grade": {
+    "correct": true,
+    "misses": [],
+    "false_alarms": []
+   },
    "run": {
     "model": "claude-sonnet-5-6",
     "request_id": "req_011CiKwiTpaXREzTFoosri6m",
@@ -131,8 +147,16 @@
     }
    ],
    "closing": "I saw 17 seconds of scrubbing. I saw 7 seconds of drying. I did not see the cap touch anything else.",
-   "label": null,
-   "grade": null,
+   "label": {
+    "expected_result": "fail",
+    "expected_failed_check": "dry",
+    "mistake_time_s": 28
+   },
+   "grade": {
+    "correct": true,
+    "misses": [],
+    "false_alarms": []
+   },
    "run": {
     "model": "claude-sonnet-5-6",
     "request_id": "req_011CiKww37tV8vYPyVFxPw52",
@@ -185,8 +209,16 @@
     }
    ],
    "closing": "I saw 16 seconds of scrubbing. I saw 16 seconds of drying. I saw the cap touch something.",
-   "label": null,
-   "grade": null,
+   "label": {
+    "expected_result": "fail",
+    "expected_failed_check": "cap_contact",
+    "mistake_time_s": 35
+   },
+   "grade": {
+    "correct": true,
+    "misses": [],
+    "false_alarms": []
+   },
    "run": {
     "model": "claude-sonnet-5-6",
     "request_id": "req_011CiKw6ehAunHrUZhEBdsm1",
